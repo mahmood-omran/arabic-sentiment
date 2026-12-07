@@ -203,7 +203,7 @@ def save_model(model, path: Path = MODEL_PATH) -> None:
 
 
 def plot_confusion_matrices(results: list[dict], path: Path = FIGURE_PATH) -> None:
-    """Save a confusion matrix for every evaluated model as one figure."""
+    """Save a confusion matrix for every evaluated model, as PNG and SVG."""
     figure, axes = plt.subplots(1, len(results), figsize=(4.8 * len(results), 4.4))
     for axis, result in zip(axes, results):
         ConfusionMatrixDisplay.from_predictions(
@@ -220,8 +220,9 @@ def plot_confusion_matrices(results: list[dict], path: Path = FIGURE_PATH) -> No
     figure.tight_layout()
     path.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(path, dpi=150)
+    figure.savefig(path.with_suffix(".svg"))
     plt.close(figure)
-    print(f"saved {path.relative_to(PROJECT_ROOT)}")
+    print(f"saved {path.relative_to(PROJECT_ROOT)} and its SVG copy")
 
 
 def main() -> None:
