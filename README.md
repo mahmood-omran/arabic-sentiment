@@ -66,7 +66,7 @@ $ python train.py      # downloads LABR, trains, prints the metrics, writes mode
 $ python predict.py "النص العربي هنا"
 ```
 
-Python 3.10 or newer. `train.py` takes about two minutes on a laptop CPU. It writes the fitted pipeline to `models/arabic_sentiment.joblib` (11 MB) and `predict.py` loads it from there, so run `train.py` once after a fresh clone if that file is missing.
+Python 3.10 or newer. `train.py` takes about two minutes on a laptop CPU and rewrites every artifact below. The fitted pipeline is committed at `models/arabic_sentiment.joblib` (11 MB), so `predict.py` runs straight after a clone.
 
 ## Files
 
