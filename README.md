@@ -56,7 +56,7 @@ LinearSVC, per class:
 
 LogisticRegression gets 2,769 of the 3,288 test reviews right and 519 wrong: 264 negative reviews predicted positive and 255 positive predicted negative. The baseline sits at 0.5 accuracy because the test set is balanced, and its macro F1 of 0.3333 is what a model that always answers `negative` scores.
 
-![Confusion matrices for the three models](docs/confusion_matrix.png)
+![Confusion matrices for the three models](docs/confusion_matrix.svg)
 
 ## How to run
 
@@ -66,7 +66,7 @@ $ python train.py      # downloads LABR, trains, prints the metrics, writes mode
 $ python predict.py "النص العربي هنا"
 ```
 
-Python 3.10 or newer. `train.py` takes about two minutes on a laptop CPU. The trained model is committed at `models/arabic_sentiment.joblib` (11 MB), so `predict.py` works straight after a clone.
+Python 3.10 or newer. `train.py` takes about two minutes on a laptop CPU. It writes the fitted pipeline to `models/arabic_sentiment.joblib` (11 MB) and `predict.py` loads it from there, so run `train.py` once after a fresh clone if that file is missing.
 
 ## Files
 
@@ -76,7 +76,8 @@ Python 3.10 or newer. `train.py` takes about two minutes on a laptop CPU. The tr
 | `predict.py` | Loads the saved model and scores one sentence |
 | `text_normalization.py` | The Arabic normalization used by both training and prediction |
 | `models/arabic_sentiment.joblib` | The fitted scikit-learn pipeline plus its label names |
-| `docs/confusion_matrix.png` | Test-set confusion matrices for all three models |
+| `docs/confusion_matrix.png`, `docs/confusion_matrix.svg` | Test-set confusion matrices for all three models |
+| `.github/workflows/rebuild-model.yml` | Rebuilds the model and the figures on demand from the same data |
 
 ## Limitations
 
